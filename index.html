@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Stopwatch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="logo">Chrono</div>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#">Stopwatch</a></li>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="stopwatch-container">
+            <div class="timer-wrapper">
+                <svg class="progress-ring" width="300" height="300">
+                    <circle class="progress-ring__bg" stroke="rgba(255, 255, 255, 0.05)" stroke-width="6" fill="transparent" r="140" cx="150" cy="150"/>
+                    <circle class="progress-ring__progress" id="progressCircle" stroke="url(#gradient)" stroke-width="6" fill="transparent" r="140" cx="150" cy="150" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4facfe" />
+                            <stop offset="100%" stop-color="#00f2fe" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="time-display" id="display">
+                    <span id="hours">00</span>:<span id="minutes">00</span>:<span id="seconds">00</span><span class="milliseconds"><span class="dot">.</span><span id="milliseconds">00</span></span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-secondary" id="lapBtn" disabled>Lap</button>
+                <button class="btn btn-primary" id="startStopBtn">Start</button>
+                <button class="btn btn-secondary" id="resetBtn" disabled>Reset</button>
+            </div>
+
+            <div class="laps-container">
+                <div class="laps-header">
+                    <h3>Lap Times</h3>
+                    <span class="laps-count" id="lapsCount">0 laps</span>
+                </div>
+                <ul class="laps-list" id="lapsList">
+                    <!-- Lap items injected here -->
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
